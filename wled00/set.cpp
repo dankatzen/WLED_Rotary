@@ -615,6 +615,10 @@ void handleSettingsSet(AsyncWebServerRequest *request, byte subPage)
       aOtaEnabled = request->hasArg(F("AO"));
       #endif
       otaSameSubnet = request->hasArg(F("SU"));
+    } else if (otaLock) {
+      // If OTA is locked and password is incorrect, return error immediately
+      serveMessage(request, 401, F("Error"), F("Password incorrect"), 254);
+      return;
     }
   }
 
